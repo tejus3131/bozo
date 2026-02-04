@@ -1,0 +1,96 @@
+# ================================
+# Core site settings
+# ================================
+remote_theme: just-the-docs/just-the-docs
+
+title: bozo
+description: Production-grade structured logging with optional real-time web viewer
+url: https://bozo.tejusgupta.dev
+favicon_ico: "/favicon.svg"
+
+repository: tejus3131/bozo
+
+author:
+  name: Tejus Gupta
+  url: https://tejusgupta.dev
+  email: contact@tejusgupta.dev
+
+
+# ================================
+# Plugins (GitHub Pages safe)
+# ================================
+plugins:
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+
+
+# ================================
+# Markdown & syntax highlighting
+# ================================
+markdown: kramdown
+
+kramdown:
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    line_numbers: false
+    block_html: true
+
+
+# ================================
+# Just-the-Docs settings
+# ================================
+search_enabled: true
+
+search:
+  heading_level: 2
+  previews: 3
+  preview_words_before: 6
+  preview_words_after: 10
+  tokenizer_separator: /[\s/]+/
+
+
+# Navigation & UX
+heading_anchors: true
+back_to_top: true
+
+
+# ================================
+# Theme / Appearance
+# ================================
+color_scheme: light
+enable_copy_code_button: true
+
+
+# ================================
+# SEO
+# ================================
+seo:
+  type: SoftwareSourceCode
+  name: bozo
+  description: Production-grade structured logging with optional real-time web viewer
+  url: https://bozo.tejusgupta.dev
+
+
+# ================================
+# Excludes
+# ================================
+exclude:
+  - .github/
+  - src/
+  - tests/
+  - .gitignore
+  - .pre-commit-config.yaml
+  - .python-version
+  - CHANGELOG.md
+  - CODE_OF_CONDUCT.md
+  - CONTRIBUTING.md
+  - LICENSE
+  - Makefile
+  - pyproject.toml
+  - README.md
+  - SECURITY.md
+  - uv.lock

@@ -1,0 +1,183 @@
+[project]
+name = "bozo"
+version = "0.1.0"
+description = "Production-grade structured logging with optional real-time web viewer"
+readme = "README.md"
+authors = [{ name = "Tejus Gupta", email = "tejus3131@tejusgupta.dev" }]
+requires-python = ">=3.13"
+dependencies = [
+    "structlog>=25.0.0",
+    "colorlog>=6.10.0",
+    "pydantic>=2.10.0",
+    "platformdirs>=4.3.0",
+    "requests>=2.32.0",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Software Development :: Version Control",
+    "Topic :: Software Development :: Libraries",
+    "Environment :: Console",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+viewer = ["fastapi>=0.115.0", "uvicorn[standard]>=0.32.0", "aiofiles>=24.1.0"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "mypy>=1.13.0",
+    "ruff>=0.8.0",
+    "types-requests>=2.32.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+    "pytest-mock>=3.14.0",
+    "httpx>=0.27.0",
+    "freezegun>=1.5.0",
+    "black>=24.0.0",
+    "pre-commit>=4.0.0",
+]
+
+[project.urls]
+Homepage = "https://bozo.tejusgupta.dev/"
+Repository = "https://github.com/tejus3131/bozo"
+Issues = "https://github.com/tejus3131/bozo/issues"
+Documentation = "https://bozo.tejusgupta.dev/"
+Changelog = "https://github.com/tejus3131/bozo/releases"
+
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bozo"]
+
+[tool.hatch.metadata]
+license = "MIT"
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+fix = true
+preview = true
+exclude = ["tests"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812", # Conflicts with formatter (trailing comma)
+    "ISC001", # Conflicts with formatter (implicit string concat)
+    "FBT001", # Boolean positional arg (needed for Click)
+    "FBT002", # Boolean default positional arg (needed for Click)
+    "D203",   # Conflicts with D211 (no-blank-line-before-class)
+    "D213",   # Conflicts with D212 (multi-line-summary-second-line)
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 6
+max-branches = 12
+max-returns = 6
+max-statements = 50
+
+[tool.ruff.lint.flake8-type-checking]
+strict = true
+
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+preview = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = [
+    "-v",
+    "-ra",
+    "-q",
+    "--strict-markers",
+    "--strict-config",
+    "--cov=src/bozo",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-report=xml",
+]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+filterwarnings = ["error"]
+markers = [
+    "slow: marks tests as slow",
+    "integration: integration tests requiring network",
+    "asyncio: marks tests as async (using pytest-asyncio)",
+    "unit: mark test as a unit test (fast, isolated)",
+]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["src"]
+explicit_package_bases = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+no_implicit_optional = true
+disallow_untyped_defs = true
+disallow_any_unimported = true
+warn_unreachable = true
+local_partial_types = true
+exclude = '(^tests/|/tests/)'
+enable_error_code = [
+    "deprecated",
+    "redundant-expr",
+    "possibly-undefined",
+    "truthy-bool",
+    "truthy-iterable",
+    "ignore-without-code",
+    "unused-awaitable",
+    "explicit-override",
+    "mutable-override",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["src/bozo"]
+omit = ["*/tests/*"]
+parallel = true
+relative_files = true
+
+[tool.coverage.report]
+fail_under = 75
+precision = 2
+show_missing = true
+skip_covered = false
+skip_empty = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "@(abc\\.)?abstractmethod",
+    "class .*\\bProtocol\\):",
+    "@overload",
+    "pragma: no cover",
+]
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
